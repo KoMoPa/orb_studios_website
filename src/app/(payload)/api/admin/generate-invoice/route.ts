@@ -8,7 +8,7 @@ import { getPayload } from 'payload';
 import config from '@/payload.config';
 
 const MONTHLY_RATE = 400;
-const HST_RATE = 0.13;
+const HST_RATE = 0.0;
 
 // Rental type rates and formatting
 const RENTAL_TYPE_CONFIG: Record<string, { rate: number; title: string }> = {

@@ -19,7 +19,7 @@ interface InvoiceGeneratorFormData {
 }
 
 const MONTHLY_RATE = 400;
-const HST_RATE = 0.13;
+const HST_RATE = 0.0;
 
 export function InvoiceGenerator() {
   const router = useRouter();
@@ -311,7 +311,9 @@ export function InvoiceGenerator() {
             <fieldset className={styles.fieldset}>
               <legend className={styles.legend}>Monthly Rental</legend>
               <div className={styles.note}>
-                <p>Monthly rental rate: <strong>${MONTHLY_RATE.toFixed(2)}</strong> (includes 13% HST)</p>
+                <p>Monthly rental rate: <strong>${MONTHLY_RATE.toFixed(2)}</strong> 
+                {/* (includes 13% HST) */}
+                </p>
               </div>
             </fieldset>
           )}

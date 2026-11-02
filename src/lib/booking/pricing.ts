@@ -1,6 +1,6 @@
 import { PricingBreakdown, RentalType } from './types';
 
-const HST_RATE = 0.13; // 13% HST (Ontario)
+const HST_RATE = 0.00; // 13% HST (Ontario)
 
 /**
  * Calculate booking price based on hourly rate and duration

@@ -275,7 +275,7 @@ export function BookingCalendarComponent() {
     const hourlyRate = selectedRate?.amount ?? 30;
     const hours = formData.duration;
     const subtotal = hourlyRate * hours;
-    const hst = subtotal * 0.13;
+    const hst = subtotal * 0.00;
     const total = subtotal + hst;
     return { subtotal: subtotal.toFixed(2), hst: hst.toFixed(2), total: total.toFixed(2) };
   })();
@@ -393,10 +393,10 @@ export function BookingCalendarComponent() {
             <p className="text-sm text-gray-600 dark:text-gray-400">Subtotal:</p>
             <p className="text-lg font-semibold text-gray-900 dark:text-white">${estimatedPrice.subtotal}</p>
             
-            <div className="border-t border-blue-200 dark:border-blue-800 my-3 pt-3">
+            {/* <div className="border-t border-blue-200 dark:border-blue-800 my-3 pt-3">
               <p className="text-sm text-gray-600 dark:text-gray-400">HST (13%):</p>
               <p className="text-lg font-semibold text-gray-900 dark:text-white">${estimatedPrice.hst}</p>
-            </div>
+            </div> */}
             
             <div className="border-t border-blue-200 dark:border-blue-800 mt-3 pt-3">
               <p className="text-sm text-gray-600 dark:text-gray-400">Total Price:</p>

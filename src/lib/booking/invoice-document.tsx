@@ -156,7 +156,8 @@ export function InvoiceDocument({
 
     // Calculate HST (13%)
     const subtotalBeforeHST = pricing.subtotal || (pricing.total / 1.13);
-    const hstAmount = pricing.total - subtotalBeforeHST;
+    // const hstAmount = pricing.total - subtotalBeforeHST;
+    const hstAmount = 0.00;
     
     // Determine invoice type for rendering logic
     const isCustom = invoiceType === 'custom';
