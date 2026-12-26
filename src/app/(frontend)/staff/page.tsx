@@ -3,6 +3,7 @@ import React from 'react'
 import { StaffCardBlock } from '@/blocks/StaffCard/Component'
 import { generateMeta } from '@/utilities/generateMeta'
 import { getCachedCollectionItemsForStaticGeneration } from '@/utilities/getGlobals'
+import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-static'
 
@@ -15,6 +16,7 @@ type Args = {
 }
 
 export default async function StaffPage({ params: paramsPromise }: Args) {
+  notFound();
   await paramsPromise
 
   try {

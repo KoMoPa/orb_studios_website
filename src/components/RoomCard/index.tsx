@@ -21,7 +21,7 @@ export const RoomCard: React.FC<{
 
   return (
     <Link href={href} className={cn('group block', className)}>
-      <div className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition-shadow overflow-hidden h-full">
+      <div className="rounded-lg border border-gray-700 bg-gray-900 shadow-sm hover:shadow-md transition-shadow overflow-hidden h-full">
         {heroImage && typeof heroImage === 'object' && (
           <div className="relative aspect-video w-full overflow-hidden">
             <Media
@@ -32,9 +32,9 @@ export const RoomCard: React.FC<{
           </div>
         )}
         <div className="p-6">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{title}</h3>
+          <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
           {infoBox?.area && (
-            <p className="text-sm text-gray-600 dark:text-gray-400">{infoBox.area}</p>
+            <p className="text-sm text-gray-400">{infoBox.area}</p>
           )}
           <span className="mt-4 inline-block text-sm font-medium text-primary group-hover:underline">
             View Room &rarr;

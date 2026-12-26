@@ -3,6 +3,7 @@ import React from 'react'
 import { ArticleBlock } from '@/blocks/ArticleBlock/Component'
 import { generateMeta } from '@/utilities/generateMeta'
 import { getCachedCollectionItemsForStaticGeneration } from '@/utilities/getGlobals'
+import { notFound } from 'next/navigation'
 
 export async function generateStaticParams() {
   // Activities archive page doesn't need slug-based params
@@ -14,6 +15,7 @@ type Args = {
 }
 
 export default async function ActivitiesPage({ params: paramsPromise }: Args) {
+  notFound();
   await paramsPromise
 
   try {

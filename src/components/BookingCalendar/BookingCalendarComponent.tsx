@@ -284,7 +284,7 @@ export function BookingCalendarComponent() {
     <div className="w-full">
       {/* Success Message - Sticky at Top */}
       {success && (
-        <div className="sticky top-0 z-50 bg-green-50 dark:bg-green-900/20 border-b border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 px-4 py-4 text-center font-semibold">
+        <div className="sticky top-0 z-50 bg-green-900/20 border-b border-green-800 text-green-300 px-4 py-4 text-center font-semibold">
           {success}
         </div>
       )}
@@ -303,7 +303,7 @@ export function BookingCalendarComponent() {
               value={formData.clientName}
               onChange={handleFormChange}
               required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
               placeholder="John Doe"
             />
           </div>
@@ -316,7 +316,7 @@ export function BookingCalendarComponent() {
               value={formData.clientEmail}
               onChange={handleFormChange}
               required
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
               placeholder="john@example.com"
             />
           </div>
@@ -328,7 +328,7 @@ export function BookingCalendarComponent() {
               name="clientPhone"
               value={formData.clientPhone}
               onChange={handleFormChange}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
               placeholder="555-123-4567"
             />
           </div>
@@ -340,7 +340,7 @@ export function BookingCalendarComponent() {
               name="bandName"
               value={formData.bandName}
               onChange={handleFormChange}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
               placeholder="Your band name (optional)"
             />
           </div>
@@ -351,7 +351,7 @@ export function BookingCalendarComponent() {
               name="rentalType"
               value={formData.rentalType}
               onChange={handleFormChange}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
             >
               {rentalTypeOptions.map((option, index) => (
                 <option key={`rental-${option.value}-${index}`} value={option.value}>
@@ -367,7 +367,7 @@ export function BookingCalendarComponent() {
               name="duration"
               value={formData.duration}
               onChange={handleFormChange}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
             >
               {DURATION_OPTIONS.map(option => (
                 <option key={option.value} value={option.value}>
@@ -384,23 +384,23 @@ export function BookingCalendarComponent() {
               value={formData.additionalInfo}
               onChange={handleFormChange}
               rows={3}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+              className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
               placeholder="Any special requests or details..."
             />
           </div>
 
-          <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 p-4 rounded-lg">
-            <p className="text-sm text-gray-600 dark:text-gray-400">Subtotal:</p>
-            <p className="text-lg font-semibold text-gray-900 dark:text-white">${estimatedPrice.subtotal}</p>
+          <div className="bg-blue-900/20 border border-blue-800 p-4 rounded-lg">
+            <p className="text-sm text-gray-400">Subtotal:</p>
+            <p className="text-lg font-semibold text-white">${estimatedPrice.subtotal}</p>
             
-            {/* <div className="border-t border-blue-200 dark:border-blue-800 my-3 pt-3">
-              <p className="text-sm text-gray-600 dark:text-gray-400">HST (13%):</p>
-              <p className="text-lg font-semibold text-gray-900 dark:text-white">${estimatedPrice.hst}</p>
+            {/* <div className="border-t border-blue-800 my-3 pt-3">
+              <p className="text-sm text-gray-400">HST (13%):</p>
+              <p className="text-lg font-semibold text-white">${estimatedPrice.hst}</p>
             </div> */}
             
-            <div className="border-t border-blue-200 dark:border-blue-800 mt-3 pt-3">
-              <p className="text-sm text-gray-600 dark:text-gray-400">Total Price:</p>
-              <p className="text-3xl font-bold text-blue-600 dark:text-blue-400">${estimatedPrice.total}</p>
+            <div className="border-t border-blue-800 mt-3 pt-3">
+              <p className="text-sm text-gray-400">Total Price:</p>
+              <p className="text-3xl font-bold text-blue-400">${estimatedPrice.total}</p>
             </div>
           </div>
 
@@ -423,26 +423,26 @@ export function BookingCalendarComponent() {
             <div className="space-x-2">
               <button
                 onClick={() => setCurrentMonth(addDays(startOfMonth(currentMonth), -1))}
-                className="px-4 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition"
+                className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition"
               >
                 ← Prev
               </button>
               <button
                 onClick={() => setCurrentMonth(addDays(startOfMonth(currentMonth), 32))}
-                className="px-4 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition"
+                className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition"
               >
                 Next →
               </button>
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-xl p-4">
-            <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">{format(currentMonth, 'MMMM yyyy')}</h3>
+          <div className="bg-gray-800 rounded-lg shadow-xl p-4">
+            <h3 className="text-lg font-semibold mb-4 text-white">{format(currentMonth, 'MMMM yyyy')}</h3>
 
             {/* Day headers */}
             <div className="grid grid-cols-7 gap-2 mb-2">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="text-center font-semibold text-gray-600 dark:text-gray-400 text-sm py-2">
+                <div key={day} className="text-center font-semibold text-gray-400 text-sm py-2">
                   {day}
                 </div>
               ))}
@@ -468,12 +468,12 @@ export function BookingCalendarComponent() {
                     disabled={isPast || !isCurrentMonth}
                     className={`py-2 rounded-lg text-sm font-medium transition ${
                       !isCurrentMonth
-                        ? 'text-gray-400 dark:text-gray-600 bg-gray-50 dark:bg-gray-900/50 cursor-not-allowed'
+                        ? 'text-gray-600 bg-gray-900/50 cursor-not-allowed'
                         : isPast
-                          ? 'text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-700/50 cursor-not-allowed'
+                          ? 'text-gray-500 bg-gray-700/50 cursor-not-allowed'
                           : isSelected
-                            ? 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white'
-                            : 'bg-gray-100 dark:bg-gray-700 hover:bg-blue-200 dark:hover:bg-blue-600 text-gray-700 dark:text-gray-200'
+                            ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                            : 'bg-gray-700 hover:bg-blue-600 text-gray-200'
                     }`}
                   >
                     {format(day, 'd')}
@@ -493,9 +493,9 @@ export function BookingCalendarComponent() {
 
             {loading ? (
               <div className="text-center py-8">
-                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
                   <div 
-                    className="bg-blue-600 dark:bg-blue-500 h-full rounded-full" 
+                    className="bg-blue-500 h-full rounded-full" 
                     style={{ 
                       animation: 'loadingBar 2s ease-in-out infinite',
                     }}
@@ -508,14 +508,14 @@ export function BookingCalendarComponent() {
                     100% { width: 10%; }
                   }
                 `}</style>
-                <p className="text-gray-600 dark:text-gray-400 mt-3">Checking available times...</p>
+                <p className="text-gray-400 mt-3">Checking available times...</p>
               </div>
             ) : error ? (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-lg">
+              <div className="bg-red-900/20 border border-red-800 text-red-300 px-4 py-3 rounded-lg">
                 {error}
               </div>
             ) : availableSlots.length === 0 ? (
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 text-yellow-700 dark:text-yellow-300 px-4 py-3 rounded-lg">
+              <div className="bg-yellow-900/20 border border-yellow-800 text-yellow-300 px-4 py-3 rounded-lg">
                 No available time slots for this date. Please choose another date.
               </div>
             ) : (
@@ -539,10 +539,10 @@ export function BookingCalendarComponent() {
                       disabled={!slot.available}
                       className={`py-3 px-2 rounded-lg font-medium transition text-sm ${
                         !slot.available
-                          ? 'bg-gray-200 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
+                          ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
                           : selectedTime === slot.startTime
-                            ? 'bg-blue-600 dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-700 text-white'
-                            : 'bg-green-100 dark:bg-green-900/30 hover:bg-green-200 dark:hover:bg-green-900/50 text-green-700 dark:text-green-300'
+                            ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                            : 'bg-green-900/30 hover:bg-green-900/50 text-green-300'
                       }`}
                     >
                       {displayTime}
@@ -570,7 +570,7 @@ export function BookingCalendarComponent() {
 
       {/* Messages */}
       {error && (
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-lg">
+        <div className="bg-red-900/20 border border-red-800 text-red-300 px-4 py-3 rounded-lg">
           {error}
         </div>
       )}

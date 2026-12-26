@@ -1,6 +1,6 @@
 import type { Metadata } from 'next/types'
 import React from 'react'
-
+import { notFound } from 'next/navigation'
 import { getCachedPayloadInstance } from '@/utilities/getGlobals'
 import { RoomsArchive } from '@/components/RoomsArchive'
 import { RoomCard } from '@/components/RoomCard'
@@ -9,6 +9,7 @@ export const dynamic = 'force-static'
 export const revalidate = 600
 
 export default async function Page() {
+  notFound();
   const payload = await getCachedPayloadInstance()
 
   const rooms = await payload.find({
@@ -29,7 +30,7 @@ export default async function Page() {
   return (
     <div className="pt-24 pb-24">
       <div className="container mb-16">
-        <div className="prose dark:prose-invert max-w-none">
+        <div className="prose prose-invert max-w-none">
           <h1>Rooms</h1>
         </div>
       </div>

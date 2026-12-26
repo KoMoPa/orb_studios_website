@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { MonthlyBookingCalendarComponent } from '@/components/BookingCalendar/MonthlyBookingCalendarComponent';
+import { notFound } from 'next/navigation'
 
 interface MonthlyClient {
   id: string;
@@ -20,6 +21,7 @@ interface VerificationError {
 }
 
 export default function MonthlyBookingPage() {
+  notFound();
   const [step, setStep] = useState<'verify' | 'book'>('verify');
   const [email, setEmail] = useState('');
   const [verificationError, setVerificationError] = useState<VerificationError | null>(null);
@@ -75,18 +77,18 @@ export default function MonthlyBookingPage() {
   if (step === 'verify') {
     return (
       <div className="container pt-24 pb-16">
-        <div className="prose dark:prose-invert max-w-none mb-12">
+        <div className="prose prose-invert max-w-none mb-12">
           <h1>Monthly Client Portal</h1>
-          <p className="text-lg text-gray-600 dark:text-gray-400">
+          <p className="text-lg text-gray-400">
             Enter your email to access the quick booking form
           </p>
         </div>
 
         <div className="max-w-md">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-200 dark:border-gray-700">
+          <div className="bg-gray-800 rounded-lg shadow-lg p-8 border border-gray-700">
             <form onSubmit={handleVerify} className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
                   Email Address
                 </label>
                 <input
@@ -95,31 +97,31 @@ export default function MonthlyBookingPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your@email.com"
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500 dark:placeholder-gray-400"
+                  className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
                   required
                   disabled={isVerifying}
                 />
               </div>
 
               {verificationError && (
-                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                  <p className="text-red-800 dark:text-red-300 text-sm">{verificationError.message}</p>
+                <div className="bg-red-900/20 border border-red-800 rounded-lg p-3">
+                  <p className="text-red-300 text-sm">{verificationError.message}</p>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={isVerifying}
-                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 dark:disabled:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition"
+                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg transition"
               >
                 {isVerifying ? 'Verifying...' : 'Verify & Continue'}
               </button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-              <p className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="mt-6 pt-6 border-t border-gray-700">
+              <p className="text-sm text-gray-400">
                 Not a monthly client?{' '}
-                <Link href="/booking" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium">
+                <Link href="/booking" className="text-blue-400 hover:text-blue-300 font-medium">
                   Regular booking
                 </Link>
               </p>
@@ -135,9 +137,9 @@ export default function MonthlyBookingPage() {
 
   return (
     <div className="container pt-24 pb-24">
-      <div className="prose dark:prose-invert max-w-none mb-12">
+      <div className="prose prose-invert max-w-none mb-12">
         <h1>Quick Booking</h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400">Welcome back, {client.name}!</p>
+        <p className="text-lg text-gray-400">Welcome back, {client.name}!</p>
       </div>
 
       <MonthlyBookingCalendarComponent
@@ -152,7 +154,7 @@ export default function MonthlyBookingPage() {
             setClient(null);
             setEmail('');
           }}
-          className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 text-sm font-medium"
+          className="text-blue-400 hover:text-blue-300 text-sm font-medium"
         >
           ← Sign out
         </button>
@@ -160,10 +162,10 @@ export default function MonthlyBookingPage() {
 
       <div className="mt-16">
         <h2 className="text-2xl font-semibold mb-2">Studio Availability</h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+        <p className="text-sm text-gray-400 mb-6">
           Check open times before you book.
         </p>
-        <div className="w-full overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+        <div className="w-full overflow-x-auto rounded-lg border border-gray-700">
           <iframe
             src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FToronto&showPrint=0&showTabs=0&showCalendars=0&showTz=0&title=Orb%20Studios%20Calendar&src=b3JibXVzaWNzdHVkaW9zQGdtYWlsLmNvbQ&color=%23ff2968"
             style={{ border: 0 }}

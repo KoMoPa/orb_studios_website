@@ -89,8 +89,8 @@ export const ParallaxBlock: React.FC<Props> = ({
             opacity={[0, 1]}
             easing="easeOutQuart"
           >
-            <div className="max-w-5xl mx-auto bg-white dark:bg-card rounded-xl shadow-2xl p-10 md:p-16">
-              <div className="prose prose-xl dark:prose-invert max-w-none">
+            <div className="max-w-5xl mx-auto bg-card rounded-xl shadow-2xl p-10 md:p-16">
+              <div className="prose prose-xl prose-invert max-w-none">
                 <RichText data={richText} enableGutter={false} />
               </div>
             </div>

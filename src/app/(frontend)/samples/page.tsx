@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-
+import { notFound } from 'next/navigation'
 import { CustomHero } from '@/heros/CustomHero'
 import { MediumImpactHero } from '@/heros/MediumImpact'
 import { LowImpactHero } from '@/heros/LowImpact'
@@ -57,6 +57,7 @@ const mockMediaObject = (filename: string, alt: string) => ({
 })
 
 export default function SamplesPage() {
+  notFound();
   return (
     <>
       {/* Page Title Section */}

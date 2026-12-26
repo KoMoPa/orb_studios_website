@@ -114,8 +114,8 @@ export default async function Home() {
             } as any}
             title="ORB STUDIOS"
             titleFont="vinyl"
-            subtitle="Boutique Rehearsal & Recording Space"
-            description="Etobicoke's professional recording and rehearsal space mixing artistic flair and great gear to help musicians create their masterpieces."
+            subtitle="$33 / Hour To Rehearse or Record"
+            description=""
             cta={{ text: 'Book Now', url: '/booking' }}
             ctaClassName="btn-console--lg"
           />
@@ -124,7 +124,7 @@ export default async function Home() {
           {/* Rooms Feature Section */}
           <ArticleBlock
             blockType="articleBlock"
-            title="Our Spaces"
+            title="Our Rooms"
             titleFont="glitch"
             content={{
               root: {
@@ -168,6 +168,8 @@ export default async function Home() {
               { text: 'Mixing Room', url: '/rooms/mixingroom' },
             ]}
           />
+
+          {/* Activities 
           <ArticleBlock
             blockType="articleBlock"
             title="Use ORB Studios in a number of ways"
@@ -231,7 +233,9 @@ export default async function Home() {
               {text: 'Explore Activities', url: '/activities'},
               {text: 'Record at ORB', url: '/recording'}
             ]}
-          />
+          /> */}
+
+          {/* Guides */}
           <AccentHero
             title="How to Use Our Gear"
             description="Master our professional-grade equipment with expert guidance and tutorials. Learn the ins and outs of our gear to get the best results for your project."
@@ -250,6 +254,8 @@ export default async function Home() {
               },
             ]}
           />
+
+          {/* Monthly stuff 
           <MonthlyCardsBlock
             title="Monthly Rentals"
             form={form}
@@ -278,7 +284,7 @@ export default async function Home() {
                 type: 'form',
               },
             ]}
-          />
+          /> */}
           
           <FAQBlock
             blockType="faqBlock"
