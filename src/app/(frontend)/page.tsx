@@ -96,9 +96,15 @@ export default async function Home() {
             type="custom"
             backgroundImage={{
               id: 1,
-              filename: 'orbwalkthrough.mp4',
+              filename: 'hero-1080.mp4',
               alt: 'Recording studio',
-              url: '/api/media/file/orbwalkthrough.mp4',
+              url: '/api/media/file/hero-1080.mp4',
+            } as any}
+            mobileBackgroundVideo={{
+              id: 2,
+              filename: 'hero-720.mp4',
+              alt: 'Recording studio',
+              url: '/api/media/file/hero-720.mp4',
             } as any}
             fallbackImage={{
               id: 1,

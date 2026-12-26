@@ -8,6 +8,7 @@ import { useHeaderTheme } from '@/providers/HeaderTheme'
 
 type CustomHeroProps = {
   backgroundImage?: any
+  mobileBackgroundVideo?: any
   fallbackImage?: any
   title?: string
   subtitle?: string
@@ -26,6 +27,7 @@ type CustomHeroProps = {
 
 export const CustomHero: React.FC<CustomHeroProps> = ({
   backgroundImage,
+  mobileBackgroundVideo,
   fallbackImage,
   title,
   subtitle,
@@ -71,6 +73,19 @@ export const CustomHero: React.FC<CustomHeroProps> = ({
     }
   }
 
+   // Handle mobile video
+  let mobileVideoUrl = ''
+  if (mobileBackgroundVideo) {
+    if (typeof mobileBackgroundVideo === 'string') {
+      mobileVideoUrl = mobileBackgroundVideo
+    } else if (mobileBackgroundVideo.url) {
+      mobileVideoUrl = mobileBackgroundVideo.url
+    } else if (mobileBackgroundVideo.filename) {
+      mobileVideoUrl = `/api/media/file/${mobileBackgroundVideo.filename}`
+    }
+  }
+
+
   const overlayClass = overlay === 'dark' 
     ? 'bg-black' 
     : overlay === 'light' 
@@ -91,14 +106,22 @@ export const CustomHero: React.FC<CustomHeroProps> = ({
     >
       {mediaUrl && isVideo && !videoFailed && (
         <video
-          src={mediaUrl}
           className="absolute inset-0 w-full h-full object-cover"
           autoPlay
           muted
           loop
           playsInline
           onError={() => setVideoFailed(true)}
-        />
+        >
+          {mobileVideoUrl && (
+            <source src={mobileVideoUrl} type="video/mp4" media="(max-width: 768px)" />
+          )}
+          <source
+            src={mediaUrl}
+            type={/\.mp4$/i.test(mediaUrl) ? 'video/mp4' : undefined}
+            onError={() => setVideoFailed(true)}
+          />
+        </video>
       )}
       {mediaUrl && !isVideo && (
         <img
