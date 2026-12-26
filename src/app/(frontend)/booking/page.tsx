@@ -20,6 +20,22 @@ export default function BookingPage() {
 
       <div className="container pb-24">
         <BookingCalendarComponent />
+
+        <div className="mt-16">
+          <h2 className="text-2xl font-semibold mb-2">Studio Availability</h2>
+          <p className="text-sm text-gray-400 mb-6">
+            Check open times before you book.
+          </p>
+          <div className="w-full overflow-x-auto rounded-lg border border-gray-700">
+            <iframe
+              src="https://calendar.google.com/calendar/embed?height=600&wkst=1&ctz=America%2FToronto&showPrint=0&showTabs=0&showCalendars=0&showTz=0&title=Orb%20Studios%20Calendar&src=b3JibXVzaWNzdHVkaW9zQGdtYWlsLmNvbQ&color=%23ff2968"
+              style={{ border: 0 }}
+              width="100%"
+              height="600"
+              title="Orb Studios Calendar"
+            />
+          </div>
+        </div>
       </div>
     </>
   )
