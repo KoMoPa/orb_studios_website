@@ -284,6 +284,17 @@ export function BookingConfirmationEmail({
                     </table>
                 </div>
 
+                {/* Cancellation policy */}
+                <div style={{
+                    padding: '15px 20px', marginBottom: 30,
+                    backgroundColor: c.bgCard,
+                    border: `1px solid ${c.amber}`,
+                }}>
+                    <p style={{ margin: 0, fontSize: 14, color: c.white, lineHeight: 1.7 }}>
+                        <strong style={{ color: c.amber }}>Cancellation policy:</strong> We offer refunds on cancellations made at least 48 hours before your session.
+                    </p>
+                </div>
+
                 {doorCode && <DoorProcedureCard doorCode={doorCode} isMonthly={false} />}
 
                 <RulesCard />
