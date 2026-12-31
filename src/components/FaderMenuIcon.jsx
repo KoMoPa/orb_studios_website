@@ -3,8 +3,6 @@
 import { useState, useEffect } from 'react';
 
 export default function FaderMenuIcon({ isOpen, onToggle }) {
-  const [theme, setTheme] = useState('light');
-  
   // Fader positions: [closed, open]
   const faderPositions = [
     [8, 22],   // Left fader
@@ -15,22 +13,6 @@ export default function FaderMenuIcon({ isOpen, onToggle }) {
   const [animatedPositions, setAnimatedPositions] = useState(
     faderPositions.map(p => p[0])
   );
-  
-  // Detect theme changes
-  useEffect(() => {
-    const updateTheme = () => {
-      const dataTheme = document.documentElement.getAttribute('data-theme') || 'light';
-      setTheme(dataTheme);
-    };
-    
-    updateTheme();
-    
-    // Watch for theme changes
-    const observer = new MutationObserver(updateTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    
-    return () => observer.disconnect();
-  }, []);
   
   // Animate fader positions based on isOpen prop
   useEffect(() => {

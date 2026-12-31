@@ -1,10 +1,8 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 
 import type { Page } from '@/payload-types'
-
-import { useHeaderTheme } from '@/providers/HeaderTheme'
 
 type CustomHeroProps = {
   backgroundImage?: any
@@ -40,12 +38,7 @@ export const CustomHero: React.FC<CustomHeroProps> = ({
   alignment = 'center',
   minHeight = '80vh',
 }) => {
-  const { setHeaderTheme } = useHeaderTheme()
   const [videoFailed, setVideoFailed] = useState(false)
-
-  useEffect(() => {
-    setHeaderTheme('dark')
-  }, [setHeaderTheme])
 
   let mediaUrl = ''
   let isVideo = false
@@ -102,7 +95,6 @@ export const CustomHero: React.FC<CustomHeroProps> = ({
       style={{ 
         minHeight,
       }}
-      data-theme="dark"
     >
       {mediaUrl && isVideo && !videoFailed && (
         <video

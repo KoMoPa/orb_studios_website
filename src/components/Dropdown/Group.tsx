@@ -2,8 +2,11 @@
 
 import React, { useState, useEffect } from 'react'
 
-import { Dropdown, DropdownData } from '@/components/Dropdown'
+import type { Faq } from '@/payload-types'
+
 import RichText from '@/components/RichText'
+
+export type DropdownData = Pick<Faq, 'id' | 'question' | 'answer'>
 
 export type Props = {
   faqs?: DropdownData[]
@@ -52,13 +55,13 @@ export const DropdownGroup: React.FC<Props> = (props) => {
           <div key={item.id || index}>
             <button
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full px-6 py-4 flex justify-between items-center hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors duration-200 text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded"
+              className="w-full px-6 py-4 flex justify-between items-center hover:bg-gray-800 transition-colors duration-200 text-white border border-gray-600 rounded"
             >
-              <span className="text-lg font-semibold text-left text-gray-900 dark:text-white">
+              <span className="text-lg font-semibold text-left text-white">
                 {item.question}
               </span>
               <span
-                className="text-2xl font-bold transition-transform duration-300 text-gray-900 dark:text-white"
+                className="text-2xl font-bold transition-transform duration-300 text-white"
                 style={{
                   transform: openIndex === index ? 'rotate(45deg)' : 'rotate(0deg)',
                 }}
@@ -69,10 +72,10 @@ export const DropdownGroup: React.FC<Props> = (props) => {
 
             {openIndex === index && (
               <div
-                className="px-6 py-4 border-t border-gray-300 dark:border-gray-600 border-l border-r border-b rounded-b"
+                className="px-6 py-4 border-t border-gray-600 border-l border-r border-b rounded-b"
                 style={{ backgroundColor: 'transparent' }}
               >
-                <div className="text-base leading-relaxed text-gray-900 dark:text-white">
+                <div className="text-base leading-relaxed text-white">
                   {item.answer && <RichText data={item.answer} enableGutter={false} />}
                 </div>
               </div>

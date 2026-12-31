@@ -12,7 +12,6 @@ import {
 
 import type { Footer } from '@/payload-types'
 
-import { ThemeSelector } from '@/providers/Theme/ThemeSelector'
 import { CMSLink } from '@/components/Link'
 import { Logo } from '@/components/Logo/Logo'
 
@@ -59,8 +58,6 @@ export async function Footer() {
               </div>
             )}
           </div>
-
-          <ThemeSelector />
         </div>
 
         {/* Link Groups and Contact Info */}

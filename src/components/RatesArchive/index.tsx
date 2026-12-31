@@ -33,21 +33,21 @@ export const RatesArchive: React.FC<Props> = (props) => {
     <div className={cn('container')}>
       {hourlyRates.length > 0 && (
         <div className="mb-16">
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-8">Hourly Rates</h2>
+          <h2 className="text-2xl font-semibold text-white mb-8">Hourly Rates</h2>
           <RateGrid rates={hourlyRates} />
         </div>
       )}
 
       {monthlyRates.length > 0 && (
         <div className="mb-16">
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-8">Monthly Rates</h2>
+          <h2 className="text-2xl font-semibold text-white mb-8">Monthly Rates</h2>
           <RateGrid rates={monthlyRates} />
         </div>
       )}
 
       {otherRates.length > 0 && (
         <div>
-          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-8">Other Rates</h2>
+          <h2 className="text-2xl font-semibold text-white mb-8">Other Rates</h2>
           <RateGrid rates={otherRates} />
         </div>
       )}

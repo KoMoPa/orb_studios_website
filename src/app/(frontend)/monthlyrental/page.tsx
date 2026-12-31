@@ -2,10 +2,13 @@ import React from 'react'
 import { getCachedPayloadInstance } from '@/utilities/getGlobals'
 import type { Form } from '@payloadcms/plugin-form-builder/types'
 import { MonthlyRentalContent } from './MonthlyRentalContent'
+import { notFound } from 'next/navigation'
 
 export const revalidate = 3600
 
 export default async function MonthlyRentalsPage() {
+  notFound();
+
   const payload = await getCachedPayloadInstance()
   
   // Fetch the form by title

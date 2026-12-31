@@ -3,7 +3,6 @@
 
 @config '../../../tailwind.config.ts';
 
-@custom-variant dark (&:is([data-theme='dark'] *));
 @custom-variant sm (@media (width >= theme(--breakpoint-sm)));
 @custom-variant md (@media (width >= theme(--breakpoint-md)));
 @custom-variant lg (@media (width >= theme(--breakpoint-lg)));
@@ -121,45 +120,7 @@
 }
 
 :root {
-  --background: oklch(88.5% 0.06 48deg);
-  --foreground: oklch(18% 0 0deg);
-  --card: oklch(93% 0.05 48deg);
-  --card-foreground: oklch(18% 0 0deg);
-  --popover: oklch(90% 0.055 48deg);
-  --popover-foreground: oklch(18% 0 0deg);
-  --primary: oklch(25% 0 0deg);
-  --primary-foreground: oklch(93% 0.05 48deg);
-  --secondary: oklch(85% 0.04 48deg);
-  --secondary-foreground: oklch(25% 0 0deg);
-  --muted: oklch(80% 0.03 48deg);
-  --muted-foreground: oklch(50% 0 0deg);
-  --accent: oklch(75% 0.08 45deg);
-  --accent-foreground: oklch(25% 0 0deg);
-  --destructive: oklch(57.7% 0.245 27.325deg);
-  --destructive-foreground: oklch(95% 0.05 48deg);
-  --border: oklch(84% 0.04 48deg);
-  --input: oklch(84% 0.04 48deg);
-  --ring: oklch(60% 0.05 48deg);
-  --chart-1: oklch(64.6% 0.222 41.116deg);
-  --chart-2: oklch(60% 0.118 184.704deg);
-  --chart-3: oklch(39.8% 0.07 227.392deg);
-  --chart-4: oklch(82.8% 0.189 84.429deg);
-  --chart-5: oklch(76.9% 0.188 70.08deg);
   --radius: 0.625rem;
-  --sidebar: oklch(91% 0.055 48deg);
-  --sidebar-foreground: oklch(18% 0 0deg);
-  --sidebar-primary: oklch(25% 0 0deg);
-  --sidebar-primary-foreground: oklch(93% 0.05 48deg);
-  --sidebar-accent: oklch(80% 0.04 48deg);
-  --sidebar-accent-foreground: oklch(25% 0 0deg);
-  --sidebar-border: oklch(84% 0.04 48deg);
-  --sidebar-ring: oklch(60% 0.05 48deg);
-  --success: oklch(70% 0.12 140deg);
-  --warning: oklch(78% 0.15 60deg);
-  --error: oklch(65% 0.18 20deg);
-}
-
-[data-theme='dark'] {
   --background: oklch(20% 0.008 0deg);
   --foreground: oklch(88% 0.01 0deg);
   --card: oklch(24% 0.01 0deg);
@@ -247,16 +208,6 @@
     @apply bg-background text-foreground min-h-[100vh] flex flex-col;
   }
 }
-
-html {
-  opacity: 0;
-}
-
-html[data-theme='dark'],
-html[data-theme='light'] {
-  opacity: initial;
-}
-
 
 /* copied google fonts */
 

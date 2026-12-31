@@ -114,8 +114,8 @@ export default async function Home() {
             } as any}
             title="ORB STUDIOS"
             titleFont="vinyl"
-            subtitle="Boutique Rehearsal & Recording Space"
-            description="Etobicoke's professional recording and rehearsal space mixing artistic flair and great gear to help musicians create their masterpieces."
+            subtitle="$33 / Hour To Rehearse or Record"
+            description=""
             cta={{ text: 'Book Now', url: '/booking' }}
             ctaClassName="btn-console--lg"
           />
@@ -124,7 +124,7 @@ export default async function Home() {
           {/* Rooms Feature Section */}
           <ArticleBlock
             blockType="articleBlock"
-            title="Our Spaces"
+            title="Our Rooms"
             titleFont="glitch"
             content={{
               root: {
@@ -168,6 +168,8 @@ export default async function Home() {
               { text: 'Mixing Room', url: '/rooms/mixingroom' },
             ]}
           />
+
+          {/* Activities 
           <ArticleBlock
             blockType="articleBlock"
             title="Use ORB Studios in a number of ways"
@@ -231,7 +233,9 @@ export default async function Home() {
               {text: 'Explore Activities', url: '/activities'},
               {text: 'Record at ORB', url: '/recording'}
             ]}
-          />
+          /> */}
+
+          {/* Guides */}
           <AccentHero
             title="How to Use Our Gear"
             description="Master our professional-grade equipment with expert guidance and tutorials. Learn the ins and outs of our gear to get the best results for your project."
@@ -250,6 +254,57 @@ export default async function Home() {
               },
             ]}
           />
+
+          {/* Gear Storage */}
+          <ArticleBlock
+            blockType="articleBlock"
+            title="Gear Storage"
+            titleFont="glitch"
+            content={{
+              root: {
+                type: 'root',
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1,
+                children: [
+                  {
+                    children: [
+                      {
+                        detail: 0,
+                        format: 0,
+                        mode: 'normal',
+                        style: '',
+                        text: 'Stop hauling your gear to every session. Store your instruments, amps, and equipment on-site at ORB Studios for $50/month, and have it here when you need it.',
+                        type: 'text',
+                        version: 1,
+                      },
+                    ],
+                    direction: 'ltr',
+                    format: '',
+                    indent: 0,
+                    type: 'paragraph',
+                    version: 1,
+                  },
+                ],
+              },
+            }}
+            media={{
+              id: 61,
+              filename: 'orange_amp.jpg',
+              alt: 'Orange guitar amp with a coiled instrument cable',
+              url: '/api/media/file/orange_amp.jpg',
+              width: 5184,
+              height: 3456,
+            } as any}
+            imagePosition="right"
+            cta={{
+              text: 'Ask About Storage',
+              url: 'mailto:orbmusicstudios@gmail.com?subject=Gear%20Storage',
+            }}
+          />
+
+          {/* Monthly stuff 
           <MonthlyCardsBlock
             title="Monthly Rentals"
             form={form}
@@ -278,7 +333,7 @@ export default async function Home() {
                 type: 'form',
               },
             ]}
-          />
+          /> */}
           
           <FAQBlock
             blockType="faqBlock"

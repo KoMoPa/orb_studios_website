@@ -15,7 +15,6 @@ type MonthlyCard = {
 type MonthlyCardsBlockProps = {
   title?: string
   cards: MonthlyCard[]
-  isDark?: boolean
   form?: Form
 }
 
@@ -23,15 +22,14 @@ export const MonthlyCardsBlock: React.FC<MonthlyCardsBlockProps> = ({
   form,
   title = 'Monthly Rentals',
   cards,
-  isDark = false,
 }) => {
-  const cardBgColor = isDark ? 'rgba(51, 51, 51, 0.3)' : 'var(--light)'
-  const cardBorderColor = isDark ? 'rgba(255, 255, 255, 0.1)' : '#e5e7eb'
-  const textColor = isDark ? '#f9f9f9' : 'var(--dark)'
-  const secondaryTextColor = isDark ? '#b3b3b3' : '#4b5563'
+  const cardBgColor = 'rgba(51, 51, 51, 0.3)'
+  const cardBorderColor = 'rgba(255, 255, 255, 0.1)'
+  const textColor = '#f9f9f9'
+  const secondaryTextColor = '#b3b3b3'
 
   return (
-    <section className="w-full py-16 px-4" style={{ backgroundColor: isDark ? 'transparent' : 'var(--light)' }}>
+    <section className="w-full py-16 px-4">
       <div className="max-w-6xl mx-auto">
         {title && (
           <h2 
@@ -51,7 +49,7 @@ export const MonthlyCardsBlock: React.FC<MonthlyCardsBlockProps> = ({
                 backgroundColor: cardBgColor,
                 borderTop: '4px solid #fa0000',
                 border: `1px solid ${cardBorderColor}`,
-                backdropFilter: isDark ? 'blur(10px)' : 'none',
+                backdropFilter: 'blur(10px)',
               }}
             >
               <div className="p-8 h-full flex flex-col">

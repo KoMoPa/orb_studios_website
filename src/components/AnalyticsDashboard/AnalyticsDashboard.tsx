@@ -87,7 +87,7 @@ const AnalyticsDashboard: React.FC = () => {
         </div>
       )}
 
-      {monthlyRenters.length > 0 && (
+      {/* {monthlyRenters.length > 0 && ( 
         <div className="analytics-dashboard__section">
           <h3 className="analytics-dashboard__section-title">👥 Monthly Renters</h3>
           <div className="analytics-dashboard__renters-table">
@@ -115,9 +115,9 @@ const AnalyticsDashboard: React.FC = () => {
             </table>
           </div>
         </div>
-      )}
+      )} */}
 
-      {incomeData && (
+      {/* {incomeData && (
         <div className="analytics-dashboard__section">
           <h3 className="analytics-dashboard__section-title">💰 Income (Last 30 Days)</h3>
           <div className="analytics-dashboard__income-summary">
@@ -167,8 +167,8 @@ const AnalyticsDashboard: React.FC = () => {
               </div>
             </div>
           )}
-        </div>
-      )}
+        </div> 
+      )}  */}
     </div>
   )
 }

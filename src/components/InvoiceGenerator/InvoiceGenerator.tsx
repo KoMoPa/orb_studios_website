@@ -31,7 +31,7 @@ export function InvoiceGenerator() {
     duration: undefined,
     rentalType: 'hourly-rehearsal',
     isMonthly: false,
-    invoiceType: 'hourly',
+    invoiceType: 'custom', // only custom invoices are offered; see the commented-out toggle below
     customAmount: undefined,
     customInvoiceDate: '',
     customDescription: '',
@@ -155,7 +155,7 @@ export function InvoiceGenerator() {
     <div className={styles.container}>
       <div className={styles.card}>
         <h2 className={styles.title}>Generate Invoice</h2>
-        <p className={styles.description}>Manually generate an invoice for a booking</p>
+        <p className={styles.description}>Create and send a custom invoice</p>
 
         <form onSubmit={handleSubmit} className={styles.form}>
           {/* Client Information */}
@@ -195,7 +195,9 @@ export function InvoiceGenerator() {
             </div>
           </fieldset>
 
-          {/* Booking Type Toggle */}
+          {/* Invoice type toggle: disabled, since only custom invoices are sent now.
+              Uncomment to bring back the hourly and monthly options. Their fields below
+              stay hidden while invoiceType is 'custom'.
           <fieldset className={styles.fieldset}>
             <legend className={styles.legend}>Invoice Type</legend>
             
@@ -223,6 +225,7 @@ export function InvoiceGenerator() {
               </button>
             </div>
           </fieldset>
+          */}
 
           {/* Hourly Booking Fields */}
           {formData.invoiceType === 'hourly' && (

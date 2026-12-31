@@ -176,7 +176,7 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
     <div className="w-full">
       {/* Success Message - Sticky at Top */}
       {success && (
-        <div className="sticky top-0 z-50 bg-green-50 dark:bg-green-900/20 border-b border-green-200 dark:border-green-800 text-green-700 dark:text-green-300 px-4 py-4 text-center font-semibold">
+        <div className="sticky top-0 z-50 bg-green-900/20 border-b border-green-800 text-green-300 px-4 py-4 text-center font-semibold">
           {success}
         </div>
       )}
@@ -189,38 +189,38 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
 
             {/* Client Info (read-only) */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Client</label>
-              <div className="px-4 py-2 border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg">
+              <label className="block text-sm font-medium text-gray-300 mb-2">Client</label>
+              <div className="px-4 py-2 border border-gray-600 bg-gray-700 text-gray-400 rounded-lg">
                 {client.name}
               </div>
             </div>
 
             {client.bandName && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Band/Artist</label>
-                <div className="px-4 py-2 border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg">
+                <label className="block text-sm font-medium text-gray-300 mb-2">Band/Artist</label>
+                <div className="px-4 py-2 border border-gray-600 bg-gray-700 text-gray-400 rounded-lg">
                   {client.bandName}
                 </div>
               </div>
             )}
 
             {/* Available Hours */}
-            <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
-              <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Monthly Allocation</h3>
-              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{availableHours.toFixed(1)} hours</p>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">available this month</p>
+            <div className="bg-blue-900/20 border border-blue-800 rounded-lg p-4">
+              <h3 className="font-semibold text-white mb-2">Monthly Allocation</h3>
+              <p className="text-2xl font-bold text-blue-400">{availableHours.toFixed(1)} hours</p>
+              <p className="text-sm text-gray-400 mt-1">available this month</p>
             </div>
 
             {/* Duration Selector */}
             <div>
-              <label htmlFor="duration" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+              <label htmlFor="duration" className="block text-sm font-medium text-gray-300 mb-2">
                 Duration *
               </label>
               <select
                 id="duration"
                 value={duration}
                 onChange={(e) => handleDurationChange(parseInt(e.target.value))}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:outline-none focus:border-blue-500 dark:focus:border-blue-400"
+                className="w-full px-4 py-2 border border-gray-600 bg-gray-700 text-white rounded-lg focus:outline-none focus:border-blue-400"
               >
                 {DURATION_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -232,24 +232,24 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
 
             {/* Pricing Info */}
             {duration > availableHours && availableHours > 0 && (
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4">
-                <p className="text-sm font-medium text-yellow-900 dark:text-yellow-300">Overage Charges</p>
-                <p className="text-xs text-yellow-800 dark:text-yellow-400 mt-1">
+              <div className="bg-yellow-900/20 border border-yellow-800 rounded-lg p-4">
+                <p className="text-sm font-medium text-yellow-300">Overage Charges</p>
+                <p className="text-xs text-yellow-400 mt-1">
                   {(duration - availableHours).toFixed(1)} hour{duration - availableHours !== 1 ? 's' : ''} will be charged at 50% off
                 </p>
               </div>
             )}
 
             {error && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                <p className="text-red-800 dark:text-red-300 text-sm">{error}</p>
+              <div className="bg-red-900/20 border border-red-800 rounded-lg p-3">
+                <p className="text-red-300 text-sm">{error}</p>
               </div>
             )}
 
             <button
               type="submit"
               disabled={!selectedDate || !selectedTime || submitting}
-              className="hidden lg:block w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 dark:disabled:bg-gray-600 text-white font-bold py-3 rounded-lg transition"
+              className="hidden lg:block w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-3 rounded-lg transition"
             >
               {submitting ? 'Booking...' : 'Confirm Booking'}
             </button>
@@ -265,28 +265,28 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
               <div className="space-x-2">
                 <button
                   onClick={() => setCurrentMonth(addDays(startOfMonth(currentMonth), -1))}
-                  className="px-4 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition"
+                  className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition"
                 >
                   ← Prev
                 </button>
                 <button
                   onClick={() => setCurrentMonth(addDays(startOfMonth(currentMonth), 32))}
-                  className="px-4 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition"
+                  className="px-4 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg transition"
                 >
                   Next →
                 </button>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-xl p-4">
-              <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">{format(currentMonth, 'MMMM yyyy')}</h3>
+            <div className="bg-gray-800 rounded-lg shadow-xl p-4">
+              <h3 className="text-lg font-semibold mb-4 text-white">{format(currentMonth, 'MMMM yyyy')}</h3>
 
               {/* Day headers */}
               <div className="grid grid-cols-7 gap-2 mb-2">
                 {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
                   <div
                     key={day}
-                    className="text-center font-semibold text-gray-600 dark:text-gray-400 text-sm py-2"
+                    className="text-center font-semibold text-gray-400 text-sm py-2"
                   >
                     {day}
                   </div>
@@ -313,12 +313,12 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
                       disabled={isPast || !isCurrentMonth}
                       className={`py-2 rounded-lg text-sm font-medium transition ${
                         !isCurrentMonth
-                          ? 'text-gray-400 dark:text-gray-600 bg-gray-50 dark:bg-gray-900/50 cursor-not-allowed'
+                          ? 'text-gray-600 bg-gray-900/50 cursor-not-allowed'
                           : isPast
-                            ? 'text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-700/50 cursor-not-allowed'
+                            ? 'text-gray-500 bg-gray-700/50 cursor-not-allowed'
                             : isSelected
-                              ? 'bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-700 text-white'
-                              : 'bg-gray-100 dark:bg-gray-700 hover:bg-blue-200 dark:hover:bg-blue-600 text-gray-700 dark:text-gray-200'
+                              ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                              : 'bg-gray-700 hover:bg-blue-600 text-gray-200'
                       }`}
                     >
                       {format(day, 'd')}
@@ -338,9 +338,9 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
 
               {loading ? (
                 <div className="text-center py-8">
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-gray-700 rounded-full h-2 overflow-hidden">
                     <div
-                      className="bg-blue-600 dark:bg-blue-500 h-full rounded-full"
+                      className="bg-blue-500 h-full rounded-full"
                       style={{ 
                         animation: 'loadingBar 2s ease-in-out infinite',
                       }}
@@ -353,14 +353,14 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
                       100% { width: 10%; }
                     }
                   `}</style>
-                  <p className="text-gray-600 dark:text-gray-400 mt-3">Checking available times...</p>
+                  <p className="text-gray-400 mt-3">Checking available times...</p>
                 </div>
               ) : error ? (
-                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 px-4 py-3 rounded-lg">
+                <div className="bg-red-900/20 border border-red-800 text-red-300 px-4 py-3 rounded-lg">
                   {error}
                 </div>
               ) : availableSlots.length === 0 ? (
-                <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 text-yellow-700 dark:text-yellow-300 px-4 py-3 rounded-lg">
+                <div className="bg-yellow-900/20 border border-yellow-800 text-yellow-300 px-4 py-3 rounded-lg">
                   No available time slots for this date. Please choose another date.
                 </div>
               ) : (
@@ -384,10 +384,10 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
                         disabled={!slot.available}
                         className={`py-3 px-2 rounded-lg font-medium transition text-sm ${
                           !slot.available
-                            ? 'bg-gray-200 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
+                            ? 'bg-gray-700 text-gray-500 cursor-not-allowed'
                             : selectedTime === slot.startTime
-                              ? 'bg-blue-600 dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-700 text-white'
-                              : 'bg-green-100 dark:bg-green-900/30 hover:bg-green-200 dark:hover:bg-green-900/50 text-green-700 dark:text-green-300'
+                              ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                              : 'bg-green-900/30 hover:bg-green-900/50 text-green-300'
                         }`}
                       >
                         {displayTime}
@@ -406,7 +406,7 @@ export function MonthlyBookingCalendarComponent({ client, onBookingComplete }: M
             form="booking-form"
             type="submit"
             disabled={!selectedDate || !selectedTime || submitting}
-            className="lg:hidden w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 dark:disabled:bg-gray-600 text-white font-bold py-3 rounded-lg transition"
+            className="lg:hidden w-full bg-blue-600 hover:bg-blue-700 disabled:bg-gray-600 text-white font-bold py-3 rounded-lg transition"
           >
             {submitting ? 'Booking...' : 'Confirm Booking'}
           </button>
