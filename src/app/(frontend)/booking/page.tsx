@@ -19,6 +19,10 @@ export default function BookingPage() {
       </div>
 
       <div className="container pb-24">
+        <div className="mx-6 lg:mx-12 bg-yellow-900/20 border border-yellow-800 text-yellow-300 px-4 py-3 rounded-lg">
+          <strong>Cancellation policy:</strong> We offer refunds on cancellations made at least 48 hours before your session.
+        </div>
+
         <BookingCalendarComponent />
 
         <div className="mt-16">

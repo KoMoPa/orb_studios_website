@@ -390,18 +390,18 @@ export function BookingCalendarComponent() {
           </div>
 
           <div className="bg-blue-900/20 border border-blue-800 p-4 rounded-lg">
-            <p className="text-sm text-gray-400">Subtotal:</p>
-            <p className="text-lg font-semibold text-white">${estimatedPrice.subtotal}</p>
+            {/* <p className="text-sm text-gray-400">Subtotal:</p>
+            <p className="text-lg font-semibold text-white">${estimatedPrice.subtotal}</p> */}
             
             {/* <div className="border-t border-blue-800 my-3 pt-3">
               <p className="text-sm text-gray-400">HST (13%):</p>
               <p className="text-lg font-semibold text-white">${estimatedPrice.hst}</p>
             </div> */}
             
-            <div className="border-t border-blue-800 mt-3 pt-3">
+            {/* <div className="border-t border-blue-800 mt-3 pt-3"> */}
               <p className="text-sm text-gray-400">Total Price:</p>
               <p className="text-3xl font-bold text-blue-400">${estimatedPrice.total}</p>
-            </div>
+            {/* </div> */}
           </div>
 
           <button
