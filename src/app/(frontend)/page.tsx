@@ -255,6 +255,55 @@ export default async function Home() {
             ]}
           />
 
+          {/* Gear Storage */}
+          <ArticleBlock
+            blockType="articleBlock"
+            title="Gear Storage"
+            titleFont="glitch"
+            content={{
+              root: {
+                type: 'root',
+                direction: 'ltr',
+                format: '',
+                indent: 0,
+                version: 1,
+                children: [
+                  {
+                    children: [
+                      {
+                        detail: 0,
+                        format: 0,
+                        mode: 'normal',
+                        style: '',
+                        text: 'Stop hauling your gear to every session. Store your instruments, amps, and equipment on-site at ORB Studios for $50/month, and have it here when you need it.',
+                        type: 'text',
+                        version: 1,
+                      },
+                    ],
+                    direction: 'ltr',
+                    format: '',
+                    indent: 0,
+                    type: 'paragraph',
+                    version: 1,
+                  },
+                ],
+              },
+            }}
+            media={{
+              id: 61,
+              filename: 'orange_amp.jpg',
+              alt: 'Orange guitar amp with a coiled instrument cable',
+              url: '/api/media/file/orange_amp.jpg',
+              width: 5184,
+              height: 3456,
+            } as any}
+            imagePosition="right"
+            cta={{
+              text: 'Ask About Storage',
+              url: 'mailto:orbmusicstudios@gmail.com?subject=Gear%20Storage',
+            }}
+          />
+
           {/* Monthly stuff 
           <MonthlyCardsBlock
             title="Monthly Rentals"
