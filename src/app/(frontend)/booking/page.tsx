@@ -13,7 +13,7 @@ export default function BookingPage() {
         <div className="prose prose-invert max-w-none mx-14">
           <h1 className="mb-4">Book Your Session</h1>
           <p className="text-lg text-gray-400">
-            Select your preferred date and time below. Times blocked on our calendar will automatically be unavailable, and your booking will instantly create an event on our calendar and email you the details of your booking along with an invoice (all payments e-transfer to orbmusicstudios@gmail.com).
+            Select your preferred date and time below (Minimum 2 Hour Booking). Times blocked on our calendar will automatically be unavailable, and your booking will instantly create an event on our calendar and email you the details of your booking along with an invoice (all payments e-transfer to orbmusicstudios@gmail.com).
           </p>
         </div>
       </div>
